@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heritage Luxury – Find Your Dream Car</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav>
+  <div class="nav-logo"><a class="nav-logo" href="index.html">Heritage Luxury</a></div>
+
+  <div class="nav-center">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search by model name…">
+  </div>
+
+  <div class="nav-right">
+    <button class="nav-icon-btn" id="navFavBtn" onclick="showPage('favourites')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      <span class="nav-badge" id="favBadge">0</span>
+    </button>
+
+    <button class="nav-icon-btn" id="navCartBtn" onclick="openCartModal()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="nav-badge" id="cartBadge">0</span>
+    </button>
+
+    <div class="user-area">
+      <span class="username-display" id="usernameDisplay"></span>
+      <button class="btn-nav" id="loginBtn" onclick="openModal()">Login / Sign Up</button>
+      <button class="btn-logout" id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div class="page active" id="homePage">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <!-- SVG placeholder car silhouette -->
+    <svg class="hero-car" viewBox="0 0 900 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="450" cy="320" rx="420" ry="12" fill="#c9a84c" opacity="0.15"/>
+      <path d="M80 270 L140 220 L280 180 L420 155 L560 160 L680 190 L770 220 L820 270 Z" fill="#e0d8c8" opacity="0.1"/>
+      <path d="M140 220 L200 170 L340 140 L500 135 L620 145 L730 170 L770 220" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity="0.3"/>
+      <circle cx="210" cy="280" r="42" fill="none" stroke="#c9a84c" stroke-width="2" opacity="0.3"/>
+      <circle cx="210" cy="280" r="28" fill="#c9a84c" opacity="0.08"/>
+      <circle cx="680" cy="280" r="42" fill="none" stroke="#c9a84c" stroke-width="2" opacity="0.3"/>
+      <circle cx="680" cy="280" r="28" fill="#c9a84c" opacity="0.08"/>
+      <rect x="80" y="240" width="740" height="45" rx="8" fill="#c9a84c" opacity="0.05"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-tag">Engineering Excellence</div>
+      <h1>Find Your<br><span>Dream Car</span><br>Today</h1>
+      <p>Experience the pinnacle of automotive heritage. Our curated collection combines timeless luxury with modern high-performance engineering for the discerning enthusiast.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToContent()">Shop Now</button>
+        <button class="btn-secondary" onclick="scrollToContent()">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARS SECTION -->
+  <div class="main-layout" id="mainLayout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Vehicle Type</div>
+      <button class="cat-btn active" data-cat="all" onclick="filterCars('all',this)">
+        All Vehicles <span class="cat-count" id="cnt-all">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Sedan" onclick="filterCars('Sedan',this)">
+        Sedan <span class="cat-count" id="cnt-Sedan">0</span>
+      </button>
+      <button class="cat-btn" data-cat="SUV" onclick="filterCars('SUV',this)">
+        SUV <span class="cat-count" id="cnt-SUV">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Coupe" onclick="filterCars('Coupe',this)">
+        Coupe <span class="cat-count" id="cnt-Coupe">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Convertible" onclick="filterCars('Convertible',this)">
+        Convertible <span class="cat-count" id="cnt-Convertible">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Supercar" onclick="filterCars('Supercar',this)">
+        Supercar <span class="cat-count" id="cnt-Supercar">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Electric" onclick="filterCars('Electric',this)">
+        Electric <span class="cat-count" id="cnt-Electric">0</span>
+      </button>
+      <button class="cat-btn" data-cat="Pickup" onclick="filterCars('Pickup',this)">
+        Pickup <span class="cat-count" id="cnt-Pickup">0</span>
+      </button>
+    </aside>
+
+    <section class="cars-area">
+      <div class="section-header">
+        <h2 class="section-title">Our <span>Collection</span></h2>
+        <span class="results-count" id="resultsCount">Showing all vehicles</span>
+      </div>
+      <div class="cars-grid" id="carsGrid"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Heritage Luxury</div>
+    <div class="footer-links">
+      <a href="#">Legal</a><a href="#">Privacy</a><a href="#">Careers</a><a href="#">Heritage Store</a>
+    </div>
+    <div class="footer-copy">© 2026 Youssef Sameh. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════ FAVOURITES PAGE ═══════════ -->
+<div class="page" id="favouritesPage">
+  <div class="page-header">
+    <div class="page-header-tag">Saved Collection</div>
+    <h2>Your <span>Favourites</span></h2>
+  </div>
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Filter Saved</div>
+      <button class="cat-btn active" onclick="filterFavCars('all',this)">All Saved</button>
+      <button class="cat-btn" onclick="filterFavCars('Sedan',this)">Sedan</button>
+      <button class="cat-btn" onclick="filterFavCars('SUV',this)">SUV</button>
+      <button class="cat-btn" onclick="filterFavCars('Coupe',this)">Coupe</button>
+      <button class="cat-btn" onclick="filterFavCars('Convertible',this)">Convertible</button>
+      <button class="cat-btn" onclick="filterFavCars('Supercar',this)">Supercar</button>
+      <button class="cat-btn" onclick="filterFavCars('Electric',this)">Electric</button>
+      <button class="cat-btn" onclick="filterFavCars('Pickup',this)">Pickup</button>
+    </aside>
+    <section class="cars-area">
+      <div class="section-header">
+        <h2 class="section-title">Saved <span>Vehicles</span></h2>
+        <button class="btn-secondary" onclick="showPage('home')" style="padding:8px 20px;font-size:0.75rem;">← Back to Collection</button>
+      </div>
+      <div class="cars-grid" id="favGrid"></div>
+    </section>
+  </div>
+  <footer>
+    <div class="footer-logo">Heritage Luxury</div>
+    <div class="footer-links">
+      <a href="#">Legal</a><a href="#">Privacy</a><a href="#">Careers</a><a href="#">Heritage Store</a>
+    </div>
+    <div class="footer-copy">© 2026 Youssef Sameh. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════ AUTH MODAL ═══════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-tabs">
+      <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Log In</button>
+      <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="tab-panel active" id="loginPanel">
+      <div class="error-msg" id="loginError"></div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="loginEmail" type="email" placeholder="name@heritage.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="loginPassword" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-form" onclick="doLogin()">Continue to Heritage</button>
+      <div class="divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="btn-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <button class="btn-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.39.07 2.34.74 3.15.8 1.19-.24 2.33-.93 3.6-.84 1.54.12 2.7.72 3.46 1.83-3.17 1.9-2.42 5.74.48 6.86-.56 1.49-1.31 2.96-2.69 4.23zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Apple
+        </button>
+      </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="tab-panel" id="signupPanel">
+      <div class="error-msg" id="signupError"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" id="signupFirst" type="text" placeholder="Alexandre">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" id="signupLast" type="text" placeholder="Moreau">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="signupEmail" type="email" placeholder="name@heritage.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="signupPassword" type="password" placeholder="Min. 6 characters">
+      </div>
+      <button class="btn-form" onclick="doSignup()">Create Heritage Account</button>
+      <div class="divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="btn-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <button class="btn-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.39.07 2.34.74 3.15.8 1.19-.24 2.33-.93 3.6-.84 1.54.12 2.7.72 3.46 1.83-3.17 1.9-2.42 5.74.48 6.86-.56 1.49-1.31 2.96-2.69 4.23zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Apple
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CART MODAL ═══════════ -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal cart-modal">
+    <button class="modal-close" onclick="closeCartModal()">×</button>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:24px;">
+      Your <span style="color:var(--gold);font-style:italic;">Cart</span>
+    </h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-price" id="cartTotal">$0</span>
+    </div>
+    <button class="btn-form" style="margin-top:16px;">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✦</span>
+  <span id="toastMsg">Added to cart</span>
+</div>
+
+<script src="main.js"> </script>
+</body>
+</html>
